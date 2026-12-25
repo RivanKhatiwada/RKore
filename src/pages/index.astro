@@ -1,7 +1,9 @@
 ---
 import "../styles/global.css";
 
-const canonicalUrl = new URL(import.meta.env.BASE_URL, "https://rivankhatiwada.github.io").href;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const basePath = `${base}/`;
+const canonicalUrl = new URL(basePath, "https://rivankhatiwada.github.io").href;
 const pageDescription = "An offline-first visual website builder. Keep projects local and export a static website ZIP.";
 ---
 
@@ -19,13 +21,13 @@ const pageDescription = "An offline-first visual website builder. Keep projects 
     <meta property="og:title" content="Rkore Studio — Offline-first website builder" />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl} />
-    <link rel="manifest" href={`${import.meta.env.BASE_URL}manifest.webmanifest`} />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="manifest" href={`${base}/manifest.webmanifest`} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>Rkore Studio — Local website builder</title>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href={import.meta.env.BASE_URL} aria-label="Rkore Studio home">
+      <a class="brand" href={basePath} aria-label="Rkore Studio home">
         <span class="monogram">RK</span>
         <span class="brand-title">Rkore <span>Studio</span></span>
       </a>
@@ -202,7 +204,11 @@ const pageDescription = "An offline-first visual website builder. Keep projects 
           <section class="code-pane" id="code-pane" aria-label="Live HTML and CSS editor">
             <div class="code-pane-head">
               <span>LIVE CODE</span>
-              <div><button id="revert-code" type="button">Revert</button><button class="apply-code" id="apply-code" type="button">Apply to Canvas</button></div>
+              <div>
+                <button id="format-code" type="button">Format</button>
+                <button id="revert-code" type="button">Revert</button>
+                <button class="apply-code" id="apply-code" type="button" aria-label="Apply code to canvas" title="Apply code to canvas">Apply</button>
+              </div>
             </div>
             <div class="code-editor-columns">
               <label class="code-editor"><span>HTML</span><textarea id="code-html" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="HTML source"></textarea></label>
@@ -277,6 +283,8 @@ const pageDescription = "An offline-first visual website builder. Keep projects 
       const exportButton = document.querySelector<HTMLButtonElement>("#export-site");
       const saveStatus = document.querySelector<HTMLElement>("#save-status");
       if (!container || !exportButton || !saveStatus) throw new Error("Rkore could not initialize its editor workspace.");
+      const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+      const basePath = `${base}/`;
       const aboutButton = document.querySelector<HTMLButtonElement>("#about-open");
       const aboutDialog = document.querySelector<HTMLDialogElement>("#about-dialog");
       if (!aboutButton || !aboutDialog) throw new Error("Rkore could not initialize its About dialog.");
@@ -306,7 +314,7 @@ const pageDescription = "An offline-first visual website builder. Keep projects 
       if ("serviceWorker" in navigator) {
         if (import.meta.env.DEV) {
           void navigator.serviceWorker.getRegistrations().then(async (registrations) => {
-            const appScope = new URL(import.meta.env.BASE_URL, window.location.origin).pathname;
+            const appScope = new URL(basePath, window.location.origin).pathname;
             const appRegistrations = registrations.filter(
               (registration) => new URL(registration.scope).pathname === appScope,
             );
@@ -318,7 +326,7 @@ const pageDescription = "An offline-first visual website builder. Keep projects 
           });
         } else {
           window.addEventListener("load", () => {
-            void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL });
+            void navigator.serviceWorker.register(`${base}/sw.js`, { scope: basePath });
           });
         }
       }

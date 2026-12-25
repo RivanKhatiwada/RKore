@@ -1,4 +1,4 @@
-const CACHE_NAME = "rkore-shell-v1";
+const CACHE_NAME = "rkore-shell-v2";
 const SHELL_URL = new URL("./", self.registration.scope);
 const MANIFEST_URL = new URL("manifest.webmanifest", self.registration.scope);
 

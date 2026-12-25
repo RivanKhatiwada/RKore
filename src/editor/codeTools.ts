@@ -1,4 +1,5 @@
 import type { Editor } from "grapesjs";
+import beautify from "js-beautify";
 import { ensureCanvasComponentsSafe } from "./createEditor";
 import type { ExportAdditions } from "../exporter/zipExporter";
 import { buildBundle, buildPreviewHtml } from "../exporter/buildBundle";
@@ -86,6 +87,7 @@ export function initializeCodeTools(editor: Editor): () => ExportAdditions {
   const dialog = document.querySelector<HTMLDialogElement>("#injection-dialog");
   const openButton = document.querySelector<HTMLButtonElement>("#open-injections");
   const applyButton = document.querySelector<HTMLButtonElement>("#apply-code");
+  const formatButton = document.querySelector<HTMLButtonElement>("#format-code");
   const revertButton = document.querySelector<HTMLButtonElement>("#revert-code");
   const saveInjectionsButton = document.querySelector<HTMLButtonElement>("#save-injections");
   const headEnabled = document.querySelector<HTMLInputElement>("#head-enabled");
@@ -95,7 +97,7 @@ export function initializeCodeTools(editor: Editor): () => ExportAdditions {
   const scriptsEnabled = document.querySelector<HTMLInputElement>("#scripts-enabled");
   const scripts = document.querySelector<HTMLTextAreaElement>("#injected-scripts");
 
-  if (!shell || !codeHtml || !codeCss || !codePane || !previewFrame || !dialog || !openButton || !applyButton || !revertButton
+  if (!shell || !codeHtml || !codeCss || !codePane || !previewFrame || !dialog || !openButton || !applyButton || !formatButton || !revertButton
     || !saveInjectionsButton || !headEnabled || !headMarkup || !cssEnabled || !customCss || !scriptsEnabled || !scripts) {
     throw new Error("Rkore live code tools could not be initialized.");
   }
@@ -150,8 +152,8 @@ export function initializeCodeTools(editor: Editor): () => ExportAdditions {
   };
   const syncCodeFromCanvas = (): void => {
     if (codeIsDirty) return;
-    codeHtml.value = editor.getHtml();
-    codeCss.value = editor.getCss() ?? "";
+    codeHtml.value = beautify.html(editor.getHtml(), { indent_size: 2, max_preserve_newlines: 2, wrap_line_length: 100 });
+    codeCss.value = beautify.css(editor.getCss() ?? "", { indent_size: 2, wrap_line_length: 100 });
   };
   const scheduleCodeSync = (): void => {
     if (codeIsDirty || applyingCode) return;
@@ -189,6 +191,11 @@ export function initializeCodeTools(editor: Editor): () => ExportAdditions {
     codeIsDirty = true;
   });
   codeCss.addEventListener("input", () => {
+    codeIsDirty = true;
+  });
+  formatButton.addEventListener("click", () => {
+    codeHtml.value = beautify.html(codeHtml.value, { indent_size: 2, max_preserve_newlines: 2, wrap_line_length: 100 });
+    codeCss.value = beautify.css(codeCss.value, { indent_size: 2, wrap_line_length: 100 });
     codeIsDirty = true;
   });
   window.addEventListener("beforeunload", (event) => {

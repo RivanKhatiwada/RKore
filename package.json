@@ -24,9 +24,11 @@
   "dependencies": {
     "astro": "^5.0.0",
     "grapesjs": "^0.22.13",
+    "js-beautify": "^1.15.4",
     "jszip": "^3.10.1"
   },
   "devDependencies": {
+    "@types/js-beautify": "^1.14.3",
     "typescript": "^5.7.2"
   }
 }

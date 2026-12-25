@@ -32,10 +32,10 @@ npm run build
 npm run preview
 ```
 
-For a GitHub Pages project site named `rkore`, build with its path as Astro's base:
+For a GitHub Pages project site named `RKore`, build with its path as Astro's base:
 
 ```sh
-ASTRO_BASE=/rkore/ npm run build
+ASTRO_BASE=/RKore/ npm run build
 ```
 
 For a root-domain deployment such as Cloudflare Pages, use the default base:

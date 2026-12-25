@@ -594,6 +594,8 @@ textarea:focus-visible { outline: 1px solid var(--red); outline-offset: 2px; }
   outline: 0;
   background: #0c0c0f;
   color: #d7d7de;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   tab-size: 2;
   font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -794,18 +796,34 @@ textarea:focus-visible { outline: 1px solid var(--red); outline-offset: 2px; }
   .device-switch { display: none; }
   .export-button { gap: 5px; padding: 0 7px; font-size: 0.59rem; }
   .studio-layout,
-  .studio-layout.drawer-open { grid-template-columns: 58px minmax(0, 1fr); }
-  .icon-rail { padding-right: 2px; padding-left: 2px; }
-  .rail-tool { width: 52px; min-height: 48px; }
+  .studio-layout.drawer-open {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) calc(56px + env(safe-area-inset-bottom));
+  }
+  .stage { grid-column: 1; grid-row: 1; }
+  .icon-rail {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 4px max(6px, env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+  .rail-tool { width: auto; min-width: 34px; min-height: 44px; flex: 1 1 0; }
+  .rail-spacer,
+  .rail-local { display: none; }
   .studio-layout .tool-drawer {
     position: absolute;
     top: 0;
-    bottom: 0;
-    left: 58px;
+    right: 0;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    left: 0;
     z-index: 9;
     display: flex;
-    width: min(286px, calc(100vw - 58px));
-    box-shadow: 12px 0 32px #0008;
+    width: auto;
+    box-shadow: 0 -12px 32px #0008;
   }
   .studio-layout[data-mode="split"] .stage-panels { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 0.7fr); }
   .studio-layout[data-mode="split"] .preview-frame { border-top: 1px solid #33333b; }
@@ -822,6 +840,7 @@ textarea:focus-visible { outline: 1px solid var(--red); outline-offset: 2px; }
   .export-button { height: 29px; margin: 0; }
   .export-button > span:first-child { max-width: 52px; overflow: hidden; }
   .reset-button { min-width: 25px; }
+  .rail-tool small { display: none; }
   .artboard-header { padding: 0 8px; }
   .artboard-size { display: none; }
   .artboard-title input { width: 125px; }

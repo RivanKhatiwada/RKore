@@ -1,0 +1,327 @@
+---
+import "../styles/global.css";
+
+const canonicalUrl = new URL(import.meta.env.BASE_URL, "https://rivankhatiwada.github.io").href;
+const pageDescription = "An offline-first visual website builder. Keep projects local and export a static website ZIP.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="author" content="Rivan Khatiwada" />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rkore Studio" />
+    <meta property="og:title" content="Rkore Studio — Offline-first website builder" />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="manifest" href={`${import.meta.env.BASE_URL}manifest.webmanifest`} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <title>Rkore Studio — Local website builder</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href={import.meta.env.BASE_URL} aria-label="Rkore Studio home">
+        <span class="monogram">RK</span>
+        <span class="brand-title">Rkore <span>Studio</span></span>
+      </a>
+      <div class="project-status">
+        <span class="status-dot"></span>
+        <span id="save-status" role="status">Local-only canvas</span>
+      </div>
+      <div class="topbar-tools">
+        <div class="history-tools">
+          <button class="icon-button" id="undo" type="button" aria-label="Undo" title="Undo · Ctrl/Cmd+Z">↶</button>
+          <button class="icon-button" id="redo" type="button" aria-label="Redo" title="Redo · Ctrl/Cmd+Shift+Z">↷</button>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Workspace mode">
+          <button class="tool-button is-active" data-mode="design" type="button" aria-pressed="true">Design</button>
+          <button class="tool-button" data-mode="split" type="button" aria-pressed="false">Split</button>
+          <button class="tool-button" data-mode="code" type="button" aria-pressed="false">Code</button>
+          <button class="tool-button" data-mode="preview" type="button" aria-pressed="false">Preview</button>
+        </div>
+        <div class="device-switch" role="group" aria-label="Canvas viewport">
+          <button class="tool-button is-active" data-device="Desktop" type="button" aria-label="Desktop viewport" title="Desktop">Desk</button>
+          <button class="tool-button" data-device="Tablet" type="button" aria-label="Tablet viewport" title="Tablet">Tab</button>
+          <button class="tool-button" data-device="Mobile" type="button" aria-label="Mobile viewport" title="Mobile">Mob</button>
+        </div>
+        <button class="icon-button reset-button" id="reset-canvas" type="button" aria-label="Reset canvas" title="Reset canvas">⌫</button>
+        <button class="export-button" id="export-site" type="button"><span>Export Web ZIP</span><span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <main class="studio-layout drawer-open">
+      <nav class="icon-rail" aria-label="Studio tools">
+        <button class="rail-tool is-active" data-drawer="templates" type="button" aria-expanded="true" aria-label="Templates" title="Templates"><span>▧</span><small>Templates</small></button>
+        <button class="rail-tool" data-drawer="elements" type="button" aria-expanded="false" aria-label="Elements" title="Elements"><span>◇</span><small>Elements</small></button>
+        <button class="rail-tool" data-drawer="text" type="button" aria-expanded="false" aria-label="Text" title="Text"><span>T</span><small>Text</small></button>
+        <button class="rail-tool" data-drawer="assets" type="button" aria-expanded="false" aria-label="Uploads and assets" title="Uploads and assets"><span>▧</span><small>Uploads</small></button>
+        <button class="rail-tool" data-drawer="tools" type="button" aria-expanded="false" aria-label="Quick tools" title="Quick tools"><span>✎</span><small>Tools</small></button>
+        <button class="rail-tool" data-drawer="layers" type="button" aria-expanded="false" aria-label="Layers" title="Layers"><span>▤</span><small>Layers</small></button>
+        <button class="rail-tool" data-drawer="code" type="button" aria-expanded="false" aria-label="Code and injection" title="Code and injection"><span>&lt;/&gt;</span><small>Code</small></button>
+        <button class="rail-tool" data-drawer="snippets" type="button" aria-expanded="false" aria-label="Code snippets" title="Code snippets"><span>▦</span><small>Snippets</small></button>
+        <div class="rail-spacer"></div>
+        <span class="rail-local" title="Local-first project">●</span>
+      </nav>
+
+      <aside class="tool-drawer" id="tool-drawer" aria-label="Tool drawer">
+        <header class="drawer-header">
+          <div><span class="drawer-kicker">RKORE STUDIO</span><h2 id="drawer-title">Templates</h2></div>
+          <button class="drawer-close" id="close-drawer" type="button" aria-label="Close tool drawer">×</button>
+        </header>
+        <section class="drawer-panel" data-drawer-panel="templates" aria-label="Website templates">
+          <label class="drawer-search"><span aria-hidden="true">⌕</span><input id="template-search" type="search" placeholder="Search templates" aria-label="Search templates" /></label>
+          <p class="drawer-section-title">START WITH A TEMPLATE</p>
+          <div class="template-grid">
+            <button class="template-card" data-template="landing" type="button">
+              <span class="template-preview template-preview-landing"><i></i><b></b><small></small></span>
+              <strong>Landing page</strong><small>Hero, features, and call to action</small>
+            </button>
+            <button class="template-card" data-template="portfolio" type="button">
+              <span class="template-preview template-preview-portfolio"><i></i><b></b><small></small></span>
+              <strong>Portfolio</strong><small>Personal intro and project gallery</small>
+            </button>
+            <button class="template-card" data-template="product" type="button">
+              <span class="template-preview template-preview-product"><i></i><b></b><small></small></span>
+              <strong>Product launch</strong><small>Product story and feature cards</small>
+            </button>
+          </div>
+        </section>
+        <section class="drawer-panel" data-drawer-panel="elements" aria-label="All elements" hidden>
+          <label class="drawer-search"><span aria-hidden="true">⌕</span><input id="element-search" type="search" placeholder="Search elements" aria-label="Search elements" /></label>
+          <p class="drawer-note">A quick browse of the pieces you can add. Drag any tile to the artboard.</p>
+          <div id="blocks-panel" class="block-list"></div>
+        </section>
+        <section class="drawer-panel" data-drawer-panel="text" aria-label="Text elements" hidden>
+          <p class="drawer-note">Add editable type to the active artboard.</p>
+          <button class="insert-button" data-insert="heading" type="button"><strong>H</strong><span><b>Heading</b><small>Large display type</small></span><i>+</i></button>
+          <button class="insert-button" data-insert="text" type="button"><strong>T</strong><span><b>Body text</b><small>Supporting paragraph</small></span><i>+</i></button>
+          <button class="insert-button" data-insert="badge" type="button"><strong>●</strong><span><b>Badge</b><small>Compact label</small></span><i>+</i></button>
+        </section>
+        <section class="drawer-panel" data-drawer-panel="assets" aria-label="Uploads and assets" hidden>
+          <p class="drawer-note">Images remain embedded in your local project.</p>
+          <label class="asset-drop">
+            <span class="asset-plus">+</span>
+            <span>Add image from this device</span>
+            <input id="asset-file" type="file" accept="image/*" />
+          </label>
+          <p class="asset-note">Choose a local image up to 1.5 MB. No upload or account required.</p>
+        </section>
+        <section class="drawer-panel tools-panel" data-drawer-panel="tools" aria-label="Quick insert tools" hidden>
+          <p class="drawer-note">Quick tools add a ready-to-edit element to your canvas.</p>
+          <div class="quick-tools">
+            <button type="button" data-quick-insert="select" title="Select tool"><span>↖</span><small>Select</small></button>
+            <button type="button" data-quick-insert="rectangle" title="Add rectangle"><span>▰</span><small>Shape</small></button>
+            <button type="button" data-quick-insert="circle" title="Add circle"><span>●</span><small>Circle</small></button>
+            <button type="button" data-quick-insert="text" title="Add text"><span>T</span><small>Text</small></button>
+            <button type="button" data-quick-insert="table" title="Add table"><span>▦</span><small>Table</small></button>
+            <button type="button" data-quick-insert="line" title="Add line"><span>╱</span><small>Line</small></button>
+            <button type="button" data-quick-insert="image" title="Add image"><span>▧</span><small>Image</small></button>
+            <button type="button" data-quick-insert="image-frame" title="Add image frame"><span>▣</span><small>Frame</small></button>
+          </div>
+        </section>
+        <section class="drawer-panel layer-list" id="layers-panel" data-drawer-panel="layers" aria-label="Layers" hidden></section>
+        <section class="drawer-panel" data-drawer-panel="code" aria-label="Code tools" hidden>
+          <p class="drawer-note">Inspect your source or manage local export additions.</p>
+          <button class="drawer-action" data-open-mode="code" type="button"><span>⌘</span><b>Open live code</b><small>HTML + CSS</small></button>
+          <button class="drawer-action" id="open-injections" type="button"><span>&lt;/&gt;</span><b>Code injection</b><small>Head tags · CSS · scripts</small></button>
+        </section>
+        <section class="drawer-panel snippets-panel" data-drawer-panel="snippets" aria-label="Templates and snippets" hidden>
+          <p class="drawer-note">Start with a small, editable composition.</p>
+          <button class="snippet-button" data-snippet="<div style='position:absolute;left:48px;top:48px;min-width:24px;min-height:24px;padding:20px;border:1px solid #34343b;background:#151519;color:#f4f4f5'>Custom container</div>" type="button">Container</button>
+          <button class="snippet-button" data-snippet="<a href='#' style='position:absolute;left:48px;top:48px;padding:12px 18px;background:#dc2626;color:white;text-decoration:none'>Link button</a>" type="button">Link button</button>
+        </section>
+      </aside>
+
+      <section class="stage" aria-label="Canvas workspace">
+        <header class="artboard-header">
+          <div class="artboard-title">
+            <span class="artboard-mark" aria-hidden="true"></span>
+            <input id="artboard-title" type="text" value="Untitled website" aria-label="Artboard title" />
+            <span class="artboard-size" id="artboard-size">1440 × 900</span>
+          </div>
+          <div class="artboard-actions" aria-label="Artboard actions">
+            <button type="button" data-artboard-action="backward" aria-label="Move artboard backward" title="Move backward" disabled>‹</button>
+            <button type="button" data-artboard-action="forward" aria-label="Move artboard forward" title="Move forward" disabled>›</button>
+            <span class="action-divider"></span>
+            <button type="button" data-artboard-action="visibility" aria-label="Toggle artboard visibility" title="Toggle visibility">◉</button>
+            <button type="button" data-artboard-action="lock" aria-label="Lock artboard" title="Lock artboard">⌑</button>
+            <button type="button" data-artboard-action="duplicate" aria-label="Duplicate artboard" title="Duplicate artboard">▢</button>
+            <button type="button" data-artboard-action="delete" aria-label="Delete artboard contents" title="Delete artboard contents">×</button>
+          </div>
+        </header>
+
+        <div class="stage-panels">
+          <div class="canvas-workarea" id="canvas-workarea">
+            <div id="editor" class="editor"></div>
+            <div class="selection-toolbar" id="selection-toolbar" hidden>
+              <button type="button" data-selection-action="edit">Edit</button>
+              <button type="button" data-selection-action="replace">Replace</button>
+              <button type="button" data-popover="color-popover">Color <span class="action-swatch" id="selection-color-preview"></span></button>
+              <button type="button" data-popover="position-popover">Position</button>
+              <button type="button" data-popover="style-popover">Style</button>
+              <button type="button" data-selection-action="duplicate" aria-label="Duplicate selection" title="Duplicate">⧉</button>
+              <button type="button" data-selection-action="lock" aria-label="Lock selection" title="Lock selection">⌑</button>
+              <button class="danger-action" type="button" data-selection-action="delete" aria-label="Delete selection" title="Delete">×</button>
+              <section class="selection-popover" id="color-popover" hidden>
+                <div class="popover-heading">COLOR</div>
+                <select id="selection-color-property" aria-label="Color property">
+                  <option value="background-color">Fill</option><option value="color">Text</option><option value="border-color">Border</option>
+                </select>
+                <div class="color-inputs"><input id="selection-color-picker" type="color" aria-label="Pick color" /><input id="selection-color-hex" type="text" value="#111115" maxlength="7" aria-label="Hex color" /></div>
+                <label class="alpha-control"><span>Opacity</span><input id="selection-color-alpha" type="range" min="0" max="100" value="100" /><span>%</span></label>
+                <div class="color-swatches" id="selection-color-swatches" aria-label="Recent colors"></div>
+              </section>
+              <section class="selection-popover position-popover" id="position-popover" hidden>
+                <div class="popover-heading">POSITION & SIZE</div>
+                <div class="control-grid">
+                  <label class="grid-field"><span>X</span><span class="input-unit"><input id="selection-x" data-selection-style="left" type="number" aria-label="X position" /><em>px</em></span></label>
+                  <label class="grid-field"><span>Y</span><span class="input-unit"><input id="selection-y" data-selection-style="top" type="number" aria-label="Y position" /><em>px</em></span></label>
+                  <label class="grid-field"><span>W</span><span class="input-unit"><input id="selection-width" data-selection-style="width" type="number" min="24" aria-label="Width" /><em>px</em></span></label>
+                  <label class="grid-field"><span>H</span><span class="input-unit"><input id="selection-height" data-selection-style="height" type="number" min="24" aria-label="Height" /><em>px</em></span></label>
+                </div>
+                <label class="aspect-toggle"><input id="selection-aspect-lock" type="checkbox" /> Lock aspect ratio</label>
+                <label class="link-field"><span>LINK / HREF</span><input id="selection-href" type="url" placeholder="https://" /></label>
+                <div class="layer-actions"><span>Layering</span><button type="button" data-z-step="-1">Send backward</button><button type="button" data-z-step="1">Bring forward</button></div>
+              </section>
+              <section class="selection-popover style-popover" id="style-popover" hidden>
+                <div class="popover-heading">STYLE</div>
+                <label class="compact-field"><span>Radius</span><input id="selection-radius" data-selection-style="border-radius" type="number" min="0" /><em>px</em></label>
+                <label class="compact-field"><span>Border</span><input id="selection-border-width" data-selection-style="border-width" type="number" min="0" /><em>px</em></label>
+                <label class="compact-field"><span>Font size</span><input id="selection-font-size" data-selection-style="font-size" type="number" min="1" /><em>px</em></label>
+                <label class="compact-field"><span>Font</span><select id="selection-font-family" data-selection-style="font-family"><option value="">Default</option><option value="Inter, sans-serif">Inter</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="monospace">Monospace</option></select></label>
+                <label class="compact-field"><span>Shadow</span><select id="selection-shadow" data-selection-style="box-shadow"><option value="">Default</option><option value="none">None</option><option value="0 8px 24px #0008">Soft</option><option value="0 14px 36px #000b">Deep</option></select></label>
+              </section>
+            </div>
+          </div>
+          <iframe id="preview-frame" class="preview-frame" title="Local site preview" sandbox="allow-scripts" hidden></iframe>
+          <section class="code-pane" id="code-pane" aria-label="Live HTML and CSS editor">
+            <div class="code-pane-head">
+              <span>LIVE CODE</span>
+              <div><button id="revert-code" type="button">Revert</button><button class="apply-code" id="apply-code" type="button">Apply to Canvas</button></div>
+            </div>
+            <div class="code-editor-columns">
+              <label class="code-editor"><span>HTML</span><textarea id="code-html" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="HTML source"></textarea></label>
+              <label class="code-editor"><span>CSS</span><textarea id="code-css" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="CSS source"></textarea></label>
+            </div>
+          </section>
+        </div>
+
+        <footer class="bottom-bar">
+          <div class="bottom-left">
+            <button class="notes-button" id="notes-toggle" type="button" aria-expanded="false">▤ <span>Notes</span></button>
+            <div class="notes-popover" id="notes-popover" hidden><label for="project-notes">Private project notes</label><textarea id="project-notes" placeholder="Notes stay on this device."></textarea></div>
+          </div>
+          <div class="bottom-center">
+            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+            <input id="zoom-slider" type="range" min="25" max="100" step="5" value="100" aria-label="Canvas zoom" />
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            <span id="zoom-value">100%</span>
+            <label class="snap-control" title="Snap dragged elements to an 8 pixel grid"><input id="snap-toggle" type="checkbox" /><span>Snap</span></label>
+          </div>
+          <div class="pages-strip">
+            <span>Pages</span>
+            <button class="page-chip is-active" type="button" aria-current="page">01</button>
+            <span class="page-count">1 artboard</span>
+            <button class="about-button" id="about-open" type="button" aria-label="About Rkore Studio" title="About Rkore Studio">ⓘ</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <dialog class="about-dialog" id="about-dialog">
+      <form method="dialog">
+        <header class="dialog-header">
+          <div><strong>Rkore Studio</strong><span>Offline-first · Local-first · Zero backend</span></div>
+          <button class="dialog-close" value="cancel" aria-label="Close dialog">×</button>
+        </header>
+        <p class="about-attribution">
+          Made by
+          <a href="https://www.instagram.com/rivankhatiwada/" target="_blank" rel="noopener noreferrer">Rivan Khatiwada</a>
+        </p>
+        <p class="about-handle">@rivankhatiwada</p>
+        <footer class="dialog-actions"><button class="quiet-button" value="cancel">Close</button></footer>
+      </form>
+    </dialog>
+
+    <dialog class="injection-dialog" id="injection-dialog">
+      <form method="dialog" id="injection-form">
+        <header class="dialog-header"><div><strong>Code Injection</strong><span>Saved locally · included in Web ZIP</span></div><button class="dialog-close" value="cancel" aria-label="Close dialog">×</button></header>
+        <label class="inject-section"><span><input id="head-enabled" type="checkbox" /> Head tags</span><textarea id="head-markup" spellcheck="false" placeholder="<meta name=&quot;theme-color&quot; content=&quot;#09090b&quot;>"></textarea></label>
+        <label class="inject-section"><span><input id="injected-css-enabled" type="checkbox" /> Global CSS</span><textarea id="injected-css" spellcheck="false" placeholder="/* Custom exported styles */"></textarea></label>
+        <label class="inject-section"><span><input id="scripts-enabled" type="checkbox" /> scripts.js</span><textarea id="injected-scripts" spellcheck="false" placeholder="// Runs in the exported site only"></textarea></label>
+        <p class="inject-note">Scripts are packaged for the exported site and run only in the sandboxed preview or exported site.</p>
+        <footer class="dialog-actions"><button class="quiet-button" value="cancel">Cancel</button><button class="apply-code" id="save-injections" value="default">Save local settings</button></footer>
+      </form>
+    </dialog>
+
+    <dialog class="text-dialog" id="text-dialog">
+      <form method="dialog" id="text-form">
+        <header class="dialog-header"><div><strong>Edit text</strong><span>Update the selected canvas element</span></div><button class="dialog-close" value="cancel" aria-label="Close dialog">×</button></header>
+        <textarea id="text-edit-value" aria-label="Selected element text"></textarea>
+        <footer class="dialog-actions"><button class="quiet-button" value="cancel">Cancel</button><button class="apply-code" id="apply-text" value="default">Apply text</button></footer>
+      </form>
+    </dialog>
+
+    <script>
+      import { createEditor } from "../editor/createEditor";
+      import { initializeStudioControls } from "../editor/studioControls";
+      import { initializeCodeTools } from "../editor/codeTools";
+      import { downloadSiteZip } from "../exporter/zipExporter";
+
+      const container = document.querySelector<HTMLElement>("#editor");
+      const exportButton = document.querySelector<HTMLButtonElement>("#export-site");
+      const saveStatus = document.querySelector<HTMLElement>("#save-status");
+      if (!container || !exportButton || !saveStatus) throw new Error("Rkore could not initialize its editor workspace.");
+      const aboutButton = document.querySelector<HTMLButtonElement>("#about-open");
+      const aboutDialog = document.querySelector<HTMLDialogElement>("#about-dialog");
+      if (!aboutButton || !aboutDialog) throw new Error("Rkore could not initialize its About dialog.");
+      aboutButton.addEventListener("click", () => aboutDialog.showModal());
+
+      const editor = createEditor(container, (status) => {
+        saveStatus.textContent = status === "saved" ? "Saved on this device" : "Save failed — local storage unavailable";
+        document.querySelector(".project-status")?.classList.toggle("has-error", status === "error");
+      });
+      initializeStudioControls(editor);
+      const getExportAdditions = initializeCodeTools(editor);
+
+      exportButton.addEventListener("click", async () => {
+        exportButton.disabled = true;
+        exportButton.querySelector("span")!.textContent = "Preparing ZIP…";
+        try {
+          await downloadSiteZip(editor.getHtml(), editor.getCss() ?? "", getExportAdditions());
+        } catch (error) {
+          console.error("Could not export the Rkore canvas.", error);
+          saveStatus.textContent = "Export failed — see console";
+        } finally {
+          exportButton.disabled = false;
+          exportButton.querySelector("span")!.textContent = "Export Web ZIP";
+        }
+      });
+
+      if ("serviceWorker" in navigator) {
+        if (import.meta.env.DEV) {
+          void navigator.serviceWorker.getRegistrations().then(async (registrations) => {
+            const appScope = new URL(import.meta.env.BASE_URL, window.location.origin).pathname;
+            const appRegistrations = registrations.filter(
+              (registration) => new URL(registration.scope).pathname === appScope,
+            );
+            const wasControlled = Boolean(navigator.serviceWorker.controller);
+            const removed = await Promise.all(appRegistrations.map((registration) => registration.unregister()));
+            if (wasControlled && removed.some(Boolean)) window.location.reload();
+          }).catch((error: unknown) => {
+            console.error("Could not disable the cached service worker in development.", error);
+          });
+        } else {
+          window.addEventListener("load", () => {
+            void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL });
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

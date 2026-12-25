@@ -1,0 +1,32 @@
+{
+  "name": "rkore",
+  "version": "0.1.0",
+  "author": {
+    "name": "Rivan Khatiwada",
+    "url": "https://www.instagram.com/rivankhatiwada/"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RivanKhatiwada/rkore.git"
+  },
+  "homepage": "https://rivankhatiwada.github.io/rkore/",
+  "bugs": {
+    "url": "https://github.com/RivanKhatiwada/rkore/issues"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "grapesjs": "^0.22.13",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

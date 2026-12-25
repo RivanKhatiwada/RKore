@@ -1,0 +1,31 @@
+Rkore Studio
+Copyright (c) 2026 Rivan Khatiwada
+
+## License terms
+
+Rkore Studio is made available under the PolyForm Noncommercial License 1.0.0,
+subject to the additional attribution condition below. You must comply with
+both this condition and the full PolyForm license:
+
+https://polyformproject.org/licenses/noncommercial/1.0.0/
+
+## Additional attribution condition
+
+When you fork, modify, redistribute, or publicly deploy Rkore Studio or a
+derivative of it, you must:
+
+1. Keep this `LICENSE` and the `NOTICE` file with the project.
+2. Display the following credit in the project's README or equivalent
+   prominent documentation:
+
+   **Based on Rkore Studio by [Rivan Khatiwada](https://www.instagram.com/rivankhatiwada/)**
+   ([original project](https://github.com/RivanKhatiwada/RKore)).
+3. If the fork or derivative has an About or Credits screen, include the same
+   credit there.
+
+Do not imply that Rivan Khatiwada endorses your fork. This attribution
+condition applies to the builder and its derivatives; it does not require
+attribution or a watermark in websites exported with Rkore.
+
+Third-party components retain their own licenses. This license does not grant
+rights to third-party names, trademarks, or assets.
